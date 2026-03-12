@@ -1,0 +1,7 @@
+# Copier ce fichier en db.properties et remplir vos informations
+# db.properties est dans .gitignore — ne jamais versionner db.properties !
+db.host=localhost
+db.port=3306
+db.name=club_video_db
+db.user=root
+db.password=VOTRE_MOT_DE_PASSE

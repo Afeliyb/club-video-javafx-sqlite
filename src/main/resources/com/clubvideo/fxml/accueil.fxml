@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.AccueilController"
+      spacing="18">
+
+    <!-- Hero Banner -->
+    <VBox styleClass="hero-banner">
+        <padding><Insets top="28" right="36" bottom="28" left="36"/></padding>
+        <spacing>10</spacing>
+        <HBox alignment="CENTER_LEFT" spacing="0" styleClass="hero-badge">
+            <Label text="● Système Actif" styleClass="badge-text"/>
+        </HBox>
+        <Label text="Bienvenue sur VideoClub Pro" styleClass="hero-title"/>
+        <Label styleClass="hero-sub" wrapText="true" maxWidth="500"
+               text="Plateforme complète de gestion pour votre club de location de cassettes vidéo."/>
+        <HBox spacing="10">
+            <VBox.margin><Insets top="10"/></VBox.margin>
+            <Label text="Catalogue cassettes" styleClass="hero-tag"/>
+            <Label text="Gestion abonnés" styleClass="hero-tag"/>
+            <Label text="Locations &amp; retours" styleClass="hero-tag"/>
+            <Label text="Alertes retards" styleClass="hero-tag-warn"/>
+        </HBox>
+    </VBox>
+
+    <!-- Stat Cards -->
+    <HBox spacing="12">
+        <HBox styleClass="stat-card stat-cyan" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <padding><Insets top="22" right="20" bottom="22" left="20"/></padding>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="CASSETTES" styleClass="stat-label"/>
+                <Label fx:id="lblCassettes" text="0" styleClass="stat-value stat-cyan-text"/>
+                <Label fx:id="lblCassetteSub" text="disponibles" styleClass="stat-sub"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-card stat-purple" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <padding><Insets top="22" right="20" bottom="22" left="20"/></padding>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="ABONNÉS" styleClass="stat-label"/>
+                <Label fx:id="lblAbonnes" text="0" styleClass="stat-value stat-purple-text"/>
+                <Label text="Membres actifs" styleClass="stat-sub"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-card stat-amber" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <padding><Insets top="22" right="20" bottom="22" left="20"/></padding>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="LOCATIONS ACTIVES" styleClass="stat-label"/>
+                <Label fx:id="lblLocations" text="0" styleClass="stat-value stat-amber-text"/>
+                <Label text="En attente retour" styleClass="stat-sub"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-card stat-green" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <padding><Insets top="22" right="20" bottom="22" left="20"/></padding>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="TITRES" styleClass="stat-label"/>
+                <Label fx:id="lblTitres" text="0" styleClass="stat-value stat-green-text"/>
+                <Label fx:id="lblTitreSub" text="catégories" styleClass="stat-sub"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-card stat-red" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <padding><Insets top="22" right="20" bottom="22" left="20"/></padding>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="RETARDS" styleClass="stat-label"/>
+                <Label fx:id="lblRetards" text="0" styleClass="stat-value stat-red-text"/>
+                <Label text="Plus de 7 jours" styleClass="stat-sub"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <!-- Charts + Alertes -->
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+
+        <!-- PieChart disponibilité -->
+        <VBox styleClass="table-card" prefWidth="320" minWidth="280">
+            <HBox styleClass="table-header-bar" alignment="CENTER_LEFT">
+                <padding><Insets top="12" right="18" bottom="12" left="18"/></padding>
+                <VBox>
+                    <Label text="Disponibilité cassettes" styleClass="table-card-title"/>
+                    <Label text="Vue d'ensemble du stock" styleClass="table-card-sub"/>
+                </VBox>
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS">
+                <padding><Insets top="8" bottom="8"/></padding>
+                <PieChart fx:id="pieChart" styleClass="dark-chart" animated="true"
+                          labelsVisible="true"/>
+            </StackPane>
+        </VBox>
+
+        <!-- Alertes retards -->
+        <VBox styleClass="table-card" HBox.hgrow="ALWAYS">
+            <HBox styleClass="table-header-bar" alignment="CENTER_LEFT">
+                <padding><Insets top="12" right="18" bottom="12" left="18"/></padding>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="  Alertes — Retards de retour" styleClass="table-card-title-warn"/>
+                    <Label text="Cassettes louées depuis plus de 7 jours" styleClass="table-card-sub"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableRetards" VBox.vgrow="ALWAYS" styleClass="dark-table">
+                <columns>
+                    <TableColumn fx:id="colRetAbonne"  text="Abonné"     prefWidth="180"/>
+                    <TableColumn fx:id="colRetCassette" text="Cassette"  prefWidth="90"/>
+                    <TableColumn fx:id="colRetTitre"   text="Titre"      prefWidth="180"/>
+                    <TableColumn fx:id="colRetDate"    text="Depuis le"  prefWidth="120"/>
+                    <TableColumn fx:id="colRetJours"   text="Jours"      prefWidth="80"/>
+                </columns>
+                <placeholder><Label text=" retard — Tout est à jour !" styleClass="table-placeholder-ok"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

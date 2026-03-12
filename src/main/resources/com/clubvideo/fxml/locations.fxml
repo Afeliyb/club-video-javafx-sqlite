@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.LocationController"
+      spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Locations en cours" styleClass="page-title"/>
+            <Label text="Gestion des cassettes actuellement louées" styleClass="page-sub"/>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+
+        <!-- Toolbar avec recherche par frappe -->
+        <HBox styleClass="table-toolbar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+            <!-- Recherche abonné par nom (autocomplétion) -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="300">
+                <Label text="ABONNÉ" styleClass="field-label"/>
+                <StackPane>
+                    <TextField fx:id="searchAbonne" promptText="  Taper un nom..."
+                               styleClass="search-field" maxWidth="300"
+                               onKeyReleased="#handleSearch"/>
+                    <!-- Dropdown suggestions -->
+                    <VBox fx:id="suggestionBox" styleClass="suggestion-box"
+                          visible="false" managed="false">
+                        <StackPane.margin><Insets top="36"/></StackPane.margin>
+                        <ListView fx:id="suggestionList" styleClass="suggestion-list"
+                                  prefHeight="140" maxWidth="300"/>
+                    </VBox>
+                </StackPane>
+            </VBox>
+
+            <!-- Filtre par cassette -->
+            <VBox spacing="4" maxWidth="200">
+                <Label text="N° CASSETTE" styleClass="field-label"/>
+                <TextField fx:id="searchCassette" promptText="Ex: 5"
+                           styleClass="search-field" maxWidth="160"
+                           onKeyReleased="#handleSearch"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Réinitialiser" onAction="#handleReset"  styleClass="btn-ghost"/>
+            <Button text="Export PDF"   onAction="#handleExportPDF" styleClass="btn-ghost"/>
+            <Button text="↺  Actualiser"   onAction="#handleRefresh" styleClass="btn-ghost"/>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </HBox>
+
+        <!-- Formulaire nouvelle location -->
+        <VBox styleClass="location-form-bar" spacing="10">
+            <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+            <Label text="NOUVELLE LOCATION" styleClass="field-label"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="ABONNÉ" styleClass="field-label"/>
+                    <ComboBox fx:id="cbAbonne" styleClass="field-input"
+                              promptText="Choisir un abonné..."
+                              maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="CASSETTE DISPONIBLE" styleClass="field-label"/>
+                    <ComboBox fx:id="cbCassette" styleClass="field-input"
+                              promptText="Choisir une cassette..."
+                              maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="DATE" styleClass="field-label"/>
+                    <DatePicker fx:id="dpDate" styleClass="field-input" prefWidth="160"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text=" " styleClass="field-label"/>
+                    <Button text="Enregistrer" onAction="#handleAdd" styleClass="btn-add"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Tableau -->
+        <TableView fx:id="tableLocations" VBox.vgrow="ALWAYS" styleClass="dark-table">
+            <columns>
+                <TableColumn fx:id="colAbonne"   text="Abonné"         prefWidth="200"/>
+                <TableColumn fx:id="colCassette" text="N° Cassette"    prefWidth="110"/>
+                <TableColumn fx:id="colTitre"    text="Titre — Exemplaire" prefWidth="260"/>
+                <TableColumn fx:id="colDate"     text="Depuis le"      prefWidth="130"/>
+                <TableColumn fx:id="colJours"    text="Jours"          prefWidth="80"/>
+                <TableColumn fx:id="colStatut"   text="Statut"         prefWidth="110"/>
+                <TableColumn fx:id="colAction"   text="Action"         prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune location en cours" styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

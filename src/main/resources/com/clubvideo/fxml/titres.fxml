@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.TitreController"
+      spacing="20">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Catalogue des Titres" styleClass="page-title"/>
+            <Label text="Gestion du catalogue de films disponibles au club" styleClass="page-sub"/>
+        </VBox>
+        <Button text="+ Nouveau titre" onAction="#handleAjouter" styleClass="btn-add"/>
+    </HBox>
+
+    <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+        <HBox styleClass="table-toolbar" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <TextField fx:id="searchField" promptText="Rechercher un titre, réalisateur..."
+                       styleClass="search-field" prefWidth="300"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="↺  Actualiser" onAction="#handleRefresh" styleClass="btn-ghost"/>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </HBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="dark-table">
+            <columns>
+                <TableColumn fx:id="colId"        text="ID"         prefWidth="60"/>
+                <TableColumn fx:id="colTitre"     text="Titre"      prefWidth="240"/>
+                <TableColumn fx:id="colAuteur"    text="Réalisateur" prefWidth="180"/>
+                <TableColumn fx:id="colDuree"     text="Durée"      prefWidth="90"/>
+                <TableColumn fx:id="colCategorie" text="Catégorie"  prefWidth="150"/>
+                <TableColumn fx:id="colActions"   text="Actions"    prefWidth="200"/>
+            </columns>
+            <placeholder><Label text="Aucun titre dans le catalogue" styleClass="table-placeholder"/></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

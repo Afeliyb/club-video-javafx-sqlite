@@ -1,0 +1,33 @@
+# Maven
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Ne pas versionner les identifiants de connexion !
+# (penser à les externaliser avant de pousser)
+-e 
+# Credentials - NE JAMAIS VERSIONNER
+db.properties
+*.properties

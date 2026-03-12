@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.CategorieController"
+      spacing="20">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Gestion des Catégories" styleClass="page-title"/>
+            <Label text="Ajouter, modifier ou supprimer les catégories de films" styleClass="page-sub"/>
+        </VBox>
+        <Button text="+ Nouvelle catégorie" onAction="#handleAjouter" styleClass="btn-add"/>
+    </HBox>
+
+    <!-- Table card -->
+    <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+        <!-- Toolbar -->
+        <HBox styleClass="table-toolbar" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <TextField fx:id="searchField" promptText="Rechercher une catégorie..."
+                       styleClass="search-field" prefWidth="280"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="↺  Actualiser" onAction="#handleRefresh" styleClass="btn-ghost"/>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </HBox>
+        <!-- Table -->
+        <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="dark-table">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"         prefWidth="80"/>
+                <TableColumn fx:id="colLibelle" text="Catégorie"  prefWidth="400"/>
+                <TableColumn fx:id="colActions" text="Actions"    prefWidth="200"/>
+            </columns>
+            <placeholder><Label text="Aucune catégorie trouvée" styleClass="table-placeholder"/></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.RetourController"
+      spacing="20">
+
+    <!-- Header -->
+    <VBox>
+        <Label text="Enregistrement des Retours" styleClass="page-title"/>
+        <Label text="Sélectionnez l'abonné et la cassette à retourner" styleClass="page-sub"/>
+    </VBox>
+
+    <!-- Top row : form + table -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Formulaire retour -->
+        <VBox styleClass="retour-card" prefWidth="340" minWidth="300">
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+            <spacing>18</spacing>
+            <Label text="Saisie du retour" styleClass="retour-card-title"/>
+            <Label text="Choisissez l'abonné puis la cassette" styleClass="retour-card-sub"/>
+
+            <VBox spacing="6">
+                <Label text="ABONNÉ" styleClass="field-label"/>
+                <ComboBox fx:id="cbAbonne" promptText="Sélectionner un abonné..."
+                          styleClass="field-input" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="CASSETTE À RETOURNER" styleClass="field-label"/>
+                <ComboBox fx:id="cbCassette" promptText="Sélectionner une cassette..."
+                          styleClass="field-input" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox.margin><Insets top="8"/></VBox.margin>
+            <Button text="✓  Confirmer le retour" onAction="#handleConfirmer"
+                    styleClass="btn-retour" maxWidth="Infinity"/>
+
+            <Label fx:id="retourStatus" styleClass="status-label" wrapText="true"/>
+        </VBox>
+
+        <!-- Tableau locations actives -->
+        <VBox styleClass="table-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" styleClass="table-header-bar">
+                <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Locations en cours" styleClass="table-card-title"/>
+                    <Label text="Toutes les cassettes non retournées" styleClass="table-card-sub"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableLocations" VBox.vgrow="ALWAYS" styleClass="dark-table">
+                <columns>
+                    <TableColumn fx:id="colNom"      text="Abonné"     prefWidth="180"/>
+                    <TableColumn fx:id="colCassette" text="N° Cassette" prefWidth="110"/>
+                    <TableColumn fx:id="colTitre"    text="Titre"      prefWidth="200"/>
+                    <TableColumn fx:id="colDate"     text="Date"       prefWidth="120"/>
+                    <TableColumn fx:id="colJours"    text="Jours"      prefWidth="80"/>
+                </columns>
+                <placeholder><Label text="Aucune location active" styleClass="table-placeholder"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

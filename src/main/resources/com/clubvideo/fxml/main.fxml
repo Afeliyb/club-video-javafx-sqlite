@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.clubvideo.controller.MainController">
+
+  <HBox fx:id="appRoot" styleClass="app-root" prefWidth="1280" prefHeight="780">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <VBox styleClass="sidebar" prefWidth="260" minWidth="260">
+
+      <VBox styleClass="sb-brand">
+        <padding><Insets top="22" right="20" bottom="20" left="20"/></padding>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+          <!-- Logo cassette : icône play-circle FA4 qui tourne -->
+          <StackPane fx:id="logoPane" styleClass="sb-logo-icon" prefWidth="44" prefHeight="44">
+            <Label text="&#xf144;" styleClass="fa-brand"/>
+          </StackPane>
+          <VBox>
+            <Label text="VIDEOCLUB"      styleClass="sb-brand-name"/>
+            <Label text="Pro Management" styleClass="sb-brand-sub"/>
+          </VBox>
+        </HBox>
+      </VBox>
+
+      <VBox styleClass="sb-nav" VBox.vgrow="ALWAYS">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+        <Label text="PRINCIPAL" styleClass="sb-section"/>
+        <Button fx:id="btnHome" onAction="#goHome" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Accueil</text>
+          <graphic><Label text="&#xf015;" styleClass="fa"/></graphic>
+        </Button>
+
+        <Label text="GESTION" styleClass="sb-section"/>
+        <Button fx:id="btnCategories" onAction="#goCategories" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Catégories</text>
+          <graphic><Label text="&#xf02b;" styleClass="fa"/></graphic>
+        </Button>
+        <Button fx:id="btnTitres" onAction="#goTitres" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Titres</text>
+          <graphic><Label text="&#xf008;" styleClass="fa"/></graphic>
+        </Button>
+        <!-- Cassette : f0a0 = disque/stockage FA4 -->
+        <Button fx:id="btnCassettes" onAction="#goCassettes" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Cassettes</text>
+          <graphic><Label text="&#xf0a0;" styleClass="fa"/></graphic>
+        </Button>
+        <Button fx:id="btnAbonnes" onAction="#goAbonnes" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Abonnés</text>
+          <graphic><Label text="&#xf007;" styleClass="fa"/></graphic>
+        </Button>
+
+        <Label text="OPÉRATIONS" styleClass="sb-section"/>
+        <!-- Locations : f03a = list FA4 -->
+        <Button fx:id="btnLocations" onAction="#goLocations" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Locations</text>
+          <graphic><Label text="&#xf03a;" styleClass="fa"/></graphic>
+        </Button>
+        <Button fx:id="btnRetours" onAction="#goRetours" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Retours</text>
+          <graphic><Label text="&#xf0e2;" styleClass="fa"/></graphic>
+        </Button>
+
+        <Label text="INFO" styleClass="sb-section"/>
+        <Button fx:id="btnContact" onAction="#goContact" styleClass="sb-item" maxWidth="Infinity" graphicTextGap="12">
+          <text>Contact</text>
+          <graphic><Label text="&#xf0e0;" styleClass="fa"/></graphic>
+        </Button>
+      </VBox>
+
+      <VBox styleClass="sb-footer">
+        <padding><Insets top="12" right="14" bottom="16" left="14"/></padding>
+        <HBox styleClass="sb-user" alignment="CENTER_LEFT" spacing="10">
+          <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+          <StackPane styleClass="sb-avatar" prefWidth="36" prefHeight="36">
+            <Label fx:id="labelAvatar" text="A" styleClass="avatar-letter"/>
+          </StackPane>
+          <VBox HBox.hgrow="ALWAYS">
+            <Label fx:id="labelUsername" text="Admin"        styleClass="sb-username"/>
+            <Label fx:id="labelRole"     text="Gestionnaire" styleClass="sb-role"/>
+          </VBox>
+        </HBox>
+        <!-- Déconnexion : f08b = sign-out FA4 -->
+        <Button onAction="#handleLogout" styleClass="btn-logout" maxWidth="Infinity" graphicTextGap="10">
+          <VBox.margin><Insets top="10"/></VBox.margin>
+          <text>Se déconnecter</text>
+          <graphic><Label text="&#xf08b;" styleClass="fa-logout"/></graphic>
+        </Button>
+
+        <!-- Signature développeur -->
+        <VBox styleClass="dev-signature" alignment="CENTER">
+          <VBox.margin><Insets top="14"/></VBox.margin>
+          <Label text="&#xf121;  Developed by" styleClass="dev-sig-by"/>
+          <Label text="AFELI YB" styleClass="dev-sig-name"/>
+          <Label text="v1.0.0 — ESGIS 2026" styleClass="dev-sig-version"/>
+        </VBox>
+      </VBox>
+    </VBox>
+
+    <!-- ═══ MAIN AREA ═══ -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="main-area">
+
+      <!-- Topbar -->
+      <HBox styleClass="topbar" alignment="CENTER_LEFT">
+        <padding><Insets top="0" right="24" bottom="0" left="36"/></padding>
+        <Label fx:id="labelPageTitle" text="Accueil" styleClass="topbar-title"/>
+        <Label text="  |  " styleClass="topbar-divider"/>
+        <Label fx:id="labelDate" text="" styleClass="topbar-date" HBox.hgrow="ALWAYS"/>
+
+        <Region styleClass="topbar-sep">
+          <HBox.margin><Insets left="12" right="12"/></HBox.margin>
+        </Region>
+
+        <!-- Thème : icône seulement + texte court -->
+        <Button fx:id="btnTheme" onAction="#handleToggleTheme" styleClass="btn-theme" graphicTextGap="8">
+          <HBox.margin><Insets right="8"/></HBox.margin>
+          <text>Thème</text>
+          <graphic><Label fx:id="themeIconLabel" text="&#xf186;" styleClass="fa-topbar"/></graphic>
+        </Button>
+
+        <!-- Notifications : icône cloche UNIQUEMENT, pas de texte -->
+        <StackPane>
+          <HBox.margin><Insets right="6"/></HBox.margin>
+          <Button fx:id="btnNotif" onAction="#handleNotifications" styleClass="btn-notif-icon" graphicTextGap="0">
+            <graphic><Label text="&#xf0f3;" styleClass="fa-topbar"/></graphic>
+          </Button>
+          <Label fx:id="notifBadge" text="0" styleClass="notif-badge" visible="false">
+            <StackPane.margin><Insets top="-5" left="22"/></StackPane.margin>
+          </Label>
+        </StackPane>
+      </HBox>
+
+      <!-- Contenu -->
+      <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="content-area">
+        <padding><Insets top="26" right="30" bottom="26" left="30"/></padding>
+      </StackPane>
+    </VBox>
+  </HBox>
+</StackPane>

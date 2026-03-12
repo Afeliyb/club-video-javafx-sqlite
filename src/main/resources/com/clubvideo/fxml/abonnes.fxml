@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.AbonneController"
+      spacing="20">
+
+  <HBox alignment="CENTER_LEFT" spacing="12">
+    <VBox HBox.hgrow="ALWAYS">
+      <Label text="Gestion des Abonnés" styleClass="page-title"/>
+      <Label text="Membres du club — quota max 3 cassettes — contacter par email" styleClass="page-sub"/>
+    </VBox>
+    <Button text="+ Nouvel abonné" onAction="#handleAjouter" styleClass="btn-add"/>
+  </HBox>
+
+  <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+    <HBox styleClass="table-toolbar" alignment="CENTER_LEFT" spacing="10">
+      <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+      <TextField fx:id="searchField" promptText="Rechercher par nom, email, téléphone..."
+                 styleClass="search-field" prefWidth="320"
+                 onKeyReleased="#handleSearch"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="Export PDF"  onAction="#handleExportPDF" styleClass="btn-ghost"/>
+      <Button text="Actualiser" onAction="#handleRefresh"   styleClass="btn-ghost"/>
+      <Label fx:id="statusLabel" styleClass="status-label"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="dark-table">
+      <columns>
+        <TableColumn fx:id="colId"      text="N°"          prefWidth="55"/>
+        <TableColumn fx:id="colNom"     text="Nom complet" prefWidth="190"/>
+        <TableColumn fx:id="colEmail"   text="Email"       prefWidth="200"/>
+        <TableColumn fx:id="colTel"     text="Téléphone"   prefWidth="130"/>
+        <TableColumn fx:id="colAdresse" text="Adresse"     prefWidth="180"/>
+        <TableColumn fx:id="colDateAbo" text="Abonnement"  prefWidth="110"/>
+        <TableColumn fx:id="colQuota"   text="Quota"       prefWidth="70"/>
+        <TableColumn fx:id="colActions" text="Actions"     prefWidth="220"/>
+      </columns>
+      <placeholder>
+        <Label text="Aucun abonné enregistré" styleClass="table-placeholder"/>
+      </placeholder>
+    </TableView>
+  </VBox>
+</VBox>

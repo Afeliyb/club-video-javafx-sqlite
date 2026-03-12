@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.clubvideo.controller.ContactController"
+      spacing="20">
+
+  <!-- GAUCHE : infos club -->
+  <VBox styleClass="table-card" prefWidth="300" minWidth="280" spacing="0">
+    <VBox styleClass="table-header-bar">
+      <padding><Insets top="20" right="22" bottom="20" left="22"/></padding>
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="&#xf144;" styleClass="fa"/>
+        <Label text="Club Vidéo ESGIS" styleClass="table-card-title"/>
+      </HBox>
+    </VBox>
+
+    <VBox spacing="0">
+      <HBox spacing="14" alignment="CENTER_LEFT" styleClass="contact-row">
+        <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+        <Label text="&#xf041;" styleClass="fa contact-info-icon"/>
+        <VBox spacing="3">
+          <Label text="LOCALISATION" styleClass="contact-label-small"/>
+          <Label text="Adidogomé, Lomé — Togo" styleClass="contact-value"/>
+        </VBox>
+      </HBox>
+
+      <HBox spacing="14" alignment="CENTER_LEFT" styleClass="contact-row">
+        <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+        <Label text="&#xf0e0;" styleClass="fa contact-info-icon"/>
+        <VBox spacing="3">
+          <Label text="EMAIL" styleClass="contact-label-small"/>
+          <Label text="clubvideo@esgis.org" styleClass="contact-value"/>
+        </VBox>
+      </HBox>
+
+      <HBox spacing="14" alignment="CENTER_LEFT">
+        <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+        <Label text="&#xf095;" styleClass="fa contact-info-icon"/>
+        <VBox spacing="3">
+          <Label text="TÉLÉPHONE" styleClass="contact-label-small"/>
+          <Label text="+228 97 44 75 63" styleClass="contact-value"/>
+        </VBox>
+      </HBox>
+    </VBox>
+  </VBox>
+
+  <!-- DROITE : formulaire email abonné -->
+  <VBox styleClass="table-card" HBox.hgrow="ALWAYS" spacing="0">
+    <VBox styleClass="table-header-bar">
+      <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="&#xf0e0;" styleClass="fa contact-info-icon"/>
+        <VBox>
+          <Label text="Contacter un abonné" styleClass="table-card-title"/>
+          <Label text="Ouvre votre messagerie avec les champs pré-remplis" styleClass="table-card-sub"/>
+        </VBox>
+      </HBox>
+    </VBox>
+
+    <VBox spacing="18" VBox.vgrow="ALWAYS">
+      <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+      <VBox spacing="6">
+        <Label text="DESTINATAIRE" styleClass="field-label"/>
+        <ComboBox fx:id="cbAbonne" promptText="Sélectionner un abonné..."
+                  styleClass="field-input" maxWidth="Infinity"/>
+        <Label fx:id="lblEmailAbonne" text="" styleClass="contact-value-sub"/>
+      </VBox>
+
+      <VBox spacing="6">
+        <Label text="OBJET" styleClass="field-label"/>
+        <ComboBox fx:id="cbObjet" styleClass="field-input" maxWidth="Infinity" editable="true"/>
+      </VBox>
+
+      <VBox spacing="6" VBox.vgrow="ALWAYS">
+        <Label text="MESSAGE" styleClass="field-label"/>
+        <TextArea fx:id="taMessage" styleClass="msg-textarea"
+                  promptText="Rédigez votre message ici..."
+                  wrapText="true" VBox.vgrow="ALWAYS" prefHeight="180"/>
+      </VBox>
+
+      <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Label fx:id="lblStatus" styleClass="status-label" HBox.hgrow="ALWAYS"/>
+        <Button text="Effacer" onAction="#handleEffacer" styleClass="btn-ghost"/>
+        <Button text="Ouvrir la messagerie" onAction="#handleEnvoyer" styleClass="btn-add"/>
+      </HBox>
+    </VBox>
+  </VBox>
+
+</HBox>

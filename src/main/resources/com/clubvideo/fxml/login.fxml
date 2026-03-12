@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.clubvideo.controller.LoginController"
+           styleClass="root">
+
+    <VBox alignment="CENTER" styleClass="login-bg">
+
+        <VBox fx:id="cardBox" alignment="CENTER" styleClass="login-card" maxWidth="400">
+            <padding><Insets top="52" right="48" bottom="52" left="48"/></padding>
+            <spacing>0</spacing>
+
+            <!-- Logo + titre -->
+            <VBox alignment="CENTER" spacing="12" styleClass="login-brand">
+                <VBox.margin><Insets bottom="40"/></VBox.margin>
+                <StackPane styleClass="logo-ring" prefWidth="76" prefHeight="76">
+                    <Label text="&#xf144;" styleClass="logo-letter-fa"/>
+                </StackPane>
+                <Label text="VIDEOCLUB PRO" styleClass="login-title"/>
+                <Label text="Système de Gestion — ESGIS" styleClass="login-subtitle"/>
+            </VBox>
+
+            <!-- Identifiant -->
+            <VBox spacing="6">
+                <VBox.margin><Insets bottom="14"/></VBox.margin>
+                <Label text="IDENTIFIANT" styleClass="field-label"/>
+                <TextField fx:id="loginField" promptText="Votre identifiant" styleClass="field-input"/>
+            </VBox>
+
+            <!-- Mot de passe -->
+            <VBox spacing="6">
+                <VBox.margin><Insets bottom="28"/></VBox.margin>
+                <Label text="MOT DE PASSE" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="field-input"/>
+            </VBox>
+
+            <!-- Bouton -->
+            <Button text="SE CONNECTER" onAction="#handleLogin"
+                    fx:id="loginButton" styleClass="btn-login" maxWidth="Infinity"/>
+
+            <!-- Erreur -->
+            <Label fx:id="errorLabel" styleClass="error-label" maxWidth="Infinity" wrapText="true">
+                <VBox.margin><Insets top="14"/></VBox.margin>
+            </Label>
+
+            <!-- Hint -->
+            <Label text="admin / admin123  |  gestionnaire / gest2024" styleClass="hint-label">
+                <VBox.margin><Insets top="20"/></VBox.margin>
+            </Label>
+
+            <!-- Signature développeur -->
+            <Label text="developed by AFELI YB" styleClass="dev-credit">
+                <VBox.margin><Insets top="18"/></VBox.margin>
+            </Label>
+
+        </VBox>
+    </VBox>
+</StackPane>
